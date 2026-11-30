@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>தமிழ் ஜோதிடம் PRO</title>
+<style>
+:root{--c1:#4a1f14;--c2:#1a0c08;--c3:#0e0604;--gold:#f5c97a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff8f2;font-family:system-ui,"Nirmala UI","Noto Sans Tamil",sans-serif;background:radial-gradient(circle at 50% -10%,var(--c1),var(--c2) 45%,var(--c3)) fixed}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.bgwheel{position:fixed;left:50%;top:50%;width:min(96vmin,980px);height:min(96vmin,980px);transform:translate(-50%,-50%);opacity:.14;pointer-events:none;z-index:0;animation:spin 150s linear infinite}
+.bgwheel svg{width:100%;height:100%}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.bgwheel{animation:none}}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px;background:linear-gradient(90deg,#5a2415,#2e120b);border-bottom:1px solid rgba(245,201,122,.3);box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.brand{display:flex;align-items:center;gap:12px}
+h1{margin:0;font-size:1.35rem;color:#ffb28f;text-shadow:0 0 12px rgba(245,201,122,.35)}
+.tag{margin:2px 0 0;color:#f3dccf;font-size:.85rem}
+.backbtn{background:#2a140e;border:1px solid rgba(245,201,122,.45);color:var(--gold);border-radius:10px;padding:8px 12px;font-weight:700;margin-right:6px}
+.backbtn:hover{background:#3d1d14}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{padding:8px 12px;border-radius:99px;background:#2e1610;color:#ffe3d4;font-size:.95rem}
+main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:28px 18px 60px}
+.ghost,.primary{padding:10px 16px;border-radius:10px;font-size:1rem;font-weight:700}
+.ghost{border:1px solid #8a5238;background:#2a140e;color:#fff8f2}
+.ghost:hover{background:#3d1d14}
+.primary{border:none;background:linear-gradient(135deg,#f0a25a,#b8452a);color:#fff;box-shadow:0 6px 18px rgba(240,140,80,.35)}
+.primary:hover{filter:brightness(1.08)}
+.wide{width:100%;margin-top:14px;display:block}
+.small{padding:6px 10px;font-size:.9rem}
+.hero{text-align:center;margin-bottom:24px}
+.hero svg{filter:drop-shadow(0 0 16px rgba(245,201,122,.45))}
+.t{color:var(--gold);margin:8px 0 6px;font-size:1.8rem;text-align:center;text-shadow:0 0 14px rgba(245,201,122,.3)}
+.sub{color:#f7e2d6;text-align:center;margin:0;font-size:1.05rem}
+.hint{color:#ecd3c6;font-size:1rem;margin:6px 0 10px}
+.card{background:linear-gradient(180deg,rgba(44,21,14,.95),rgba(29,13,8,.95));border:1px solid rgba(245,201,122,.28);border-radius:18px;padding:20px;max-width:640px;margin:0 auto 18px;box-shadow:0 12px 34px rgba(0,0,0,.4)}
+.card h3{margin:0 0 10px;color:var(--gold);font-size:1.25rem}
+.menu{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:rgba(245,201,122,.35);width:min(440px,92vw);aspect-ratio:1;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.menu button{background:linear-gradient(160deg,#3b1b12,#200d08);border:none;color:#fff8f2;font-size:1.25rem;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.menu button:hover{background:linear-gradient(160deg,#5a2a1a,#2c120b)}
+.menu svg{width:58px;height:58px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.sq{aspect-ratio:1;background:linear-gradient(180deg,rgba(44,21,14,.95),rgba(29,13,8,.95));border:1px solid rgba(245,201,122,.28);border-radius:18px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;color:#fff8f2;text-align:left;width:100%;overflow:hidden;margin:0;font:inherit}
+button.sq:hover{border-color:var(--gold)}
+.sqtop{display:flex;flex-direction:column;gap:8px}
+.sqtop svg{width:54px;height:54px}
+.k{font-size:1rem;color:#fbe6d9;font-weight:700}
+.v{font-size:1.7rem;font-weight:800;color:#fff;text-shadow:0 0 10px rgba(245,201,122,.25)}
+.kbd{outline:3px solid var(--gold);outline-offset:3px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:1rem;font-weight:700;margin:12px 0 6px;color:#ffe9dc}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #7a4a36;background:#140806;color:#fff8f2;font-size:1.02rem}
+input::placeholder{color:#b38f82}
+.pw-wrap{position:relative}.pw-wrap input{padding-right:72px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--gold);padding:6px 10px;font-size:.95rem;width:auto;margin:0}
+.link{background:none;border:none;color:var(--gold);padding:0;margin-top:12px;display:block;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:1rem;margin-top:10px}
+th,td{padding:10px 8px;border-bottom:1px solid #5a3322;text-align:left}
+th{color:var(--gold)}
+tr.row{cursor:pointer}
+tr.row:hover td{background:#3a1b12}
+.good{color:#a8ecaa;font-weight:700}.bad{color:#ffa595;font-weight:700}
+.msg{min-height:20px;margin:12px 0 0;font-size:1rem;text-align:left}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.sw{height:64px;border-radius:12px;border:2px solid transparent;color:#fff;font-weight:700;text-shadow:0 1px 4px #000}
+.sw.on{border-color:var(--gold)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.open{display:flex}
+.box{width:min(400px,100%);background:linear-gradient(180deg,#2c150e,#1d0d08);border:1px solid rgba(245,201,122,.35);border-radius:18px;padding:24px}
+.hidden{display:none!important}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.t{font-size:1.5rem}.menu button{font-size:1.05rem}.menu svg{width:46px;height:46px}.row2{grid-template-columns:1fr}}
+
+.ai-fab{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:8;width:62px;height:62px;border-radius:50%;border:1px solid rgba(245,201,122,.55);background:radial-gradient(circle at 30% 30%,#7a3a24,#2a120b);box-shadow:0 0 18px rgba(245,201,122,.35);color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;padding:0}
+.ai-fab svg{width:26px;height:26px}
+.ai-panel{position:fixed;right:84px;bottom:20px;z-index:8;width:min(340px,calc(100vw - 104px));height:min(460px,64vh);display:flex;flex-direction:column;background:linear-gradient(180deg,#2c150e,#1d0d08);border:1px solid rgba(245,201,122,.35);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.5);padding:14px}
+.ai-head{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:1.15rem;font-weight:700;margin-bottom:8px}
+.ai-log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.ai-msg{max-width:88%;padding:9px 12px;border-radius:12px;font-size:1rem;white-space:pre-wrap;line-height:1.45}
+.ai-msg.me{align-self:flex-end;background:#5a2a1a}
+.ai-msg.bot{align-self:flex-start;background:#2e1610;border:1px solid rgba(245,201,122,.2)}
+.ai-row{display:flex;gap:8px;margin-top:10px}
+.ai-row input{flex:1;width:auto}
+@media(max-width:700px){.ai-panel{right:12px;bottom:92px;width:calc(100vw - 24px)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9b0"/><stop offset="1" stop-color="#c8862c"/></linearGradient>
+<linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2a3"/><stop offset="1" stop-color="#b8452a"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bcd7ff"/><stop offset="1" stop-color="#3a5fa8"/></linearGradient>
+<linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9f5cf"/><stop offset="1" stop-color="#2f8a4a"/></linearGradient>
+</defs></svg>
+<div class="bgwheel" id="bgw"></div>
+<header><div class="brand" id="brand"></div><div class="btns" id="hbtns"></div></header>
+<main id="app"></main>
+<div class="modal" id="modal"><div class="box" id="modalBody"></div></div>
+<button class="ai-fab" id="aiFab" onclick="toggleAI()" aria-label="Ask the AI"></button>
+<section class="ai-panel hidden" id="aiPanel" aria-label="AI assistant">
+  <div class="ai-head"><span>Ask the AI</span><button class="ghost small" onclick="toggleAI()">✕</button></div>
+  <div class="ai-log" id="aiLog"></div>
+  <div class="ai-row"><input id="aiIn" placeholder="Type your question" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();askAI()}"><button class="primary small" onclick="askAI()">Send</button></div>
+</section>
+
+
+<script src="admin-config.js"></script>
+<script>
+
+const DB = {
+  users: [
+    { id: 'User 01', name: 'Ravi Kumar', email: 'ravi@gmail.com', password: 'Ravi@1234', status: 'active', plan: 299 },
+    { id: 'User 02', name: 'Meena S', email: 'meena@gmail.com', password: 'Meena@1234', status: 'active', plan: 2499 },
+    { id: 'User 03', name: 'Arun P', email: 'arun@gmail.com', password: 'Arun@1234', status: 'blocked', plan: 0 }
+  ],
+  payments: [
+    { date: '2026-09-05', user: 'User 01', amount: 299 },
+    { date: '2026-10-15', user: 'User 03', amount: 299 },
+    { date: '2026-10-20', user: 'User 01', amount: 299 },
+    { date: '2026-11-10', user: 'User 02', amount: 2499 },
+    { date: '2026-11-20', user: 'User 01', amount: 299 }
+  ],
+  charts: [
+    { at: '2026-11-28 10:15', user: 'User 01', astro: 'Astro Selvi', price: 50 },
+    { at: '2026-11-29 18:40', user: 'User 02', astro: 'Astro Kannan', price: 50 },
+    { at: '2026-11-30 09:05', user: 'User 01', astro: 'Astro Selvi', price: 50 }
+  ],
+  admins: [],
+  requests: [ { name: 'Selvi R', email: 'selvi.r@gmail.com', mobile: '9876543210' } ]
+};
+
+const LANG = { en: 'English', ta: 'தமிழ்', hi: 'हिन्दी', te: 'తెలుగు' };
+const BG = {
+  maroon: ['#4a1f14', '#1a0c08', '#0e0604'], midnight: ['#1d2c52', '#0b1226', '#050914'],
+  emerald: ['#14483a', '#0b2019', '#04100c'], plum: ['#432052', '#1b0c26', '#0a0511'], charcoal: ['#3a3a40', '#18181c', '#09090b']
+};
+const TX = {
+  en: { newChart: 'New chart', saved: 'Saved charts', settings: 'Settings', back: 'Back', welcome: 'Welcome to Tamil Jothidam', member: 'Member login', admin: 'Admin login', logout: 'Logout', language: 'Language', bg: 'Background colour', changePw: 'Change password', dash: 'Admin dashboard', req: 'Request for an account' },
+  ta: { newChart: 'புதிய ஜாதகம்', saved: 'சேமித்த ஜாதகங்கள்', settings: 'அமைப்புகள்', back: 'பின்செல்', welcome: 'தமிழ் ஜோதிடத்திற்கு வரவேற்கிறோம்', member: 'உறுப்பினர் உள்நுழைவு', admin: 'நிர்வாகி உள்நுழைவு', logout: 'வெளியேறு', language: 'மொழி', bg: 'பின்னணி நிறம்', changePw: 'கடவுச்சொல்லை மாற்று', dash: 'நிர்வாகி டாஷ்போர்டு', req: 'கணக்கு கோரிக்கை' },
+  hi: { newChart: 'नया चार्ट', saved: 'सहेजे गए चार्ट', settings: 'सेटिंग्स', back: 'वापस', welcome: 'तमिल ज्योतिषम में आपका स्वागत है', member: 'सदस्य लॉगिन', admin: 'एडमिन लॉगिन', logout: 'लॉगआउट', language: 'भाषा', bg: 'पृष्ठभूमि का रंग', changePw: 'पासवर्ड बदलें', dash: 'एडमिन डैशबोर्ड', req: 'खाते का अनुरोध' },
+  te: { newChart: 'కొత్త చార్ట్', saved: 'సేవ్ చేసిన చార్ట్‌లు', settings: 'సెట్టింగ్‌లు', back: 'వెనక్కి', welcome: 'తమిళ జ్యోతిషానికి స్వాగతం', member: 'సభ్య లాగిన్', admin: 'అడ్మిన్ లాగిన్', logout: 'లాగౌట్', language: 'భాష', bg: 'నేపథ్య రంగు', changePw: 'పాస్‌వర్డ్ మార్చు', dash: 'అడ్మిన్ డాష్‌బోర్డ్', req: 'ఖాతా కోసం అభ్యర్థన' }
+};
+const T = k => (TX[S.lang] && TX[S.lang][k]) || TX.en[k];
+
+let mainPw = FIRST_ADMIN.password, flash = '', kIdx = -1;
+const S = { role: null, who: '', uid: null, view: 'home', sel: null, search: '', reqIdx: null, loginKind: 'member', otp: null, lang: 'en', bg: 'maroon' };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const money = n => '₹' + Number(n).toLocaleString('en-IN');
+const userName = id => (DB.users.find(u => u.id === id) || {}).name || '';
+const paidOf = id => DB.payments.filter(p => p.user === id).reduce((a, p) => a + p.amount, 0);
+const chartsOf = id => DB.charts.filter(c => c.user === id).length;
+const nextId = () => 'User ' + String(Math.max(0, ...DB.users.map(u => +u.id.split(' ')[1])) + 1).padStart(2, '0');
+const msg = (id, t, bad) => { const e = $(id); if (e) { e.textContent = t; e.className = 'msg ' + (bad ? 'bad' : 'good'); } };
+const pwField = (id, label = 'Password') => `<label for="${id}">${label}</label><div class="pw-wrap"><input id="${id}" type="password"><button type="button" class="eye" onclick="togglePw('${id}',this)">Show</button></div>`;
+function togglePw(id, b) { const e = $(id); e.type = e.type === 'password' ? 'text' : 'password'; b.textContent = e.type === 'password' ? 'Show' : 'Hide'; }
+const wheel = px => `<svg viewBox="0 0 200 200" width="${px}" height="${px}"><circle cx="100" cy="100" r="96" fill="none" stroke="#f5c97a" stroke-width="2.5"/><circle cx="100" cy="100" r="70" fill="none" stroke="#ffb28f" stroke-width="1.5"/><circle cx="100" cy="100" r="46" fill="none" stroke="#ffb28f" stroke-width="1"/>${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<line x1="100" y1="100" x2="${100 + 96 * Math.sin(a)}" y2="${100 - 96 * Math.cos(a)}" stroke="#e2623f" stroke-width="1.2"/><circle cx="${100 + 83 * Math.sin(a + Math.PI / 12)}" cy="${100 - 83 * Math.cos(a + Math.PI / 12)}" r="6" fill="#f5c97a"/>`; }).join('')}<circle cx="100" cy="100" r="8" fill="#f5c97a"/></svg>`;
+const ICON = {
+  chart: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="#ff9a72" stroke-width="2.5"/><circle cx="24" cy="24" r="9" fill="none" stroke="#ffb28f" stroke-width="2"/><path d="M24 5v38M5 24h38" stroke="#e2623f" stroke-width="1.6"/></svg>',
+  saved: '<svg viewBox="0 0 48 48"><path d="M13 7h22v35l-11-8-11 8z" fill="#e2623f" stroke="#ffb28f" stroke-width="2" stroke-linejoin="round"/></svg>',
+  settings: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="#ff9a72" stroke-width="5" stroke-dasharray="5 4"/><circle cx="24" cy="24" r="6" fill="#ffb28f"/></svg>',
+  back: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="#ff9a72" stroke-width="2.5"/><path d="M28 16 19 24l9 8" fill="none" stroke="#ffb28f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const SI = {
+  users: '<svg viewBox="0 0 64 64"><circle cx="22" cy="22" r="9" fill="url(#gR)"/><path d="M6 54c0-10 7-16 16-16s16 6 16 16z" fill="url(#gR)"/><circle cx="43" cy="20" r="9" fill="url(#gG)"/><path d="M28 54c0-10 7-16 15-16s15 6 15 16z" fill="url(#gG)"/></svg>',
+  subs: '<svg viewBox="0 0 64 64"><path d="M8 46 4 20l16 12 12-20 12 20 16-12-4 26z" fill="url(#gG)" stroke="#7a4f14" stroke-width="1.5" stroke-linejoin="round"/><rect x="8" y="48" width="48" height="8" rx="3" fill="url(#gG)"/><circle cx="32" cy="52" r="2" fill="#b8452a"/></svg>',
+  astro: '<svg viewBox="0 0 64 64"><circle cx="30" cy="34" r="20" fill="url(#gB)"/><circle cx="40" cy="28" r="17" fill="#24100a"/><path d="M52 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="url(#gG)"/><circle cx="12" cy="12" r="2" fill="#ffe9b0"/></svg>',
+  charts: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="url(#gG)" stroke-width="3"/><circle cx="32" cy="32" r="16" fill="none" stroke="url(#gR)" stroke-width="2"/><path d="M32 4v56M4 32h56M12 12l40 40M52 12 12 52" stroke="url(#gG)" stroke-width="1.5"/><circle cx="32" cy="32" r="4" fill="url(#gG)"/></svg>',
+  amount: '<svg viewBox="0 0 64 64"><path d="M14 6h36v52l-6-4-6 4-6-4-6 4-6-4-6 4z" fill="url(#gB)"/><path d="M22 18h20M22 27h20M22 36h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="32" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#1d2a52">₹</text></svg>',
+  pay: '<svg viewBox="0 0 64 64"><rect x="4" y="14" width="56" height="38" rx="7" fill="url(#gB)"/><rect x="4" y="23" width="56" height="8" fill="#14203f" opacity=".55"/><rect x="11" y="39" width="18" height="6" rx="2" fill="#fff" opacity=".85"/><circle cx="48" cy="42" r="4" fill="url(#gG)"/></svg>',
+  rev: '<svg viewBox="0 0 64 64"><ellipse cx="32" cy="18" rx="22" ry="8" fill="url(#gG)"/><path d="M10 18v8c0 4.4 9.9 8 22 8s22-3.6 22-8v-8c0 4.4-9.9 8-22 8s-22-3.6-22-8z" fill="url(#gG)"/><path d="M10 34v8c0 4.4 9.9 8 22 8s22-3.6 22-8v-8c0 4.4-9.9 8-22 8s-22-3.6-22-8z" fill="url(#gG)"/></svg>',
+  profit: '<svg viewBox="0 0 64 64"><path d="M8 8v48h48" fill="none" stroke="#ffb28f" stroke-width="3"/><path d="M14 44l12-12 9 7 17-18" fill="none" stroke="url(#gS)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>'
+};
+const sq = (k, v, target, ic) => { const t = target ? 'button' : 'div'; return `<${t} class="sq"${target ? ` onclick="go('${target}')"` : ''}><span class="sqtop">${SI[ic]}<span class="k">${k}</span></span><span class="v">${v}</span></${t}>`; };
+const tileBtn = (key, icon, label) => `<button onclick="tile('${key}')">${icon}<span>${label}</span></button>`;
+
+const usersTable = () => {
+  const q = S.search.trim().toLowerCase();
+  const rows = DB.users
+    .filter(u => !q || u.id.toLowerCase().includes(q) || u.name.toLowerCase().includes(q))
+    .map(u => `<tr class="row" onclick="go('user','${u.id}')"><td>${u.id}</td><td>${esc(u.name)}</td><td class="${u.status === 'active' ? 'good' : 'bad'}">${u.status}</td><td>${money(u.plan)}</td><td>${money(paidOf(u.id))}</td><td>${chartsOf(u.id)}</td></tr>`)
+    .join('');
+  return `<table><tr><th>User ID</th><th>Name</th><th>Status</th><th>Subscription</th><th>Paid</th><th>Charts</th></tr>${rows || '<tr><td colspan="6">No users found</td></tr>'}</table>`;
+};
+const chartsTable = list => `<table><tr><th>Date &amp; time</th><th>User</th><th>Astrologer</th><th>Price</th></tr>${list.map(c => `<tr><td>${c.at}</td><td>${c.user}</td><td>${esc(c.astro)}</td><td>${money(c.price)}</td></tr>`).join('') || '<tr><td colspan="4">No charts found</td></tr>'}</table>`;
+const paysTable = list => `<table><tr><th>Date</th><th>Amount</th></tr>${list.map(p => `<tr><td>${p.date}</td><td>${money(p.amount)}</td></tr>`).join('') || '<tr><td colspan="2">No payments</td></tr>'}</table>`;
+const chartRows = () => {
+  const q = $('cq').value.trim().toLowerCase(), d = $('cd').value;
+  return chartsTable(DB.charts.filter(c => (!q || [c.user, userName(c.user), c.astro].join(' ').toLowerCase().includes(q)) && (!d || c.at.startsWith(d))));
+};
+const requestForm = () => `<h3>${T('req')}</h3>
+  <p class="hint">Fill in your details. The admin will create your user ID and send it to you.</p>
+  <div class="row2"><div><label for="rName">Name</label><input id="rName"></div><div><label for="rMobile">Mobile</label><input id="rMobile" inputmode="tel"></div></div>
+  <label for="rEmail">Email</label><input id="rEmail" type="email">
+  <button class="primary wide" onclick="sendRequest()">Send request</button>
+  <div class="msg" id="reqMsg"></div>`;
+const changePwCard = () => {
+  const u = DB.users.find(x => x.id === S.uid);
+  return `<div class="card"><h3>${T('changePw')}</h3>
+    <p class="hint">${esc(u.name)}, your user ID is <b>${u.id}</b>. We send a 6-digit OTP to your email first.</p>
+    <button class="primary wide" onclick="sendOtp()">Send OTP to my email</button>
+    <div id="otpBox" class="hidden">
+      <label for="otp">OTP</label><input id="otp" inputmode="numeric" maxlength="6" placeholder="6-digit code">
+      ${pwField('np', 'New password')}${pwField('np2', 'Confirm new password')}
+      <button class="primary wide" onclick="changePw()">Change password</button>
+    </div>
+    <div class="msg" id="sMsg"></div></div>`;
+};
+
+const NEED = { dashboard: 'admin', users: 'admin', user: 'admin', charts: 'admin', admins: 'admin', addMember: 'admin', addAdmin: 'admin', chart: 'any', saved: 'any' };
+const OK = { admin: r => r === 'main' || r === 'admin', any: r => !!r };
+const PARENT = { dashboard: 'home', users: 'dashboard', user: 'users', charts: 'dashboard', admins: 'dashboard', addMember: 'dashboard', addAdmin: 'admins', chart: 'home', saved: 'home', settings: 'home' };
+
+const VIEWS = {
+  home: () => `<section class="hero">${wheel(150)}<h2 class="t">${T('welcome')}</h2><p class="sub">${S.role ? 'Logged in as ' + esc(S.who) : 'Choose an option below'}</p></section>
+    <div class="menu">${tileBtn('chart', ICON.chart, T('newChart'))}${tileBtn('saved', ICON.saved, T('saved'))}${tileBtn('settings', ICON.settings, T('settings'))}${tileBtn('back', ICON.back, T('back'))}</div>
+    <div class="card" style="margin-top:34px">${requestForm()}</div>`,
+
+  dashboard: () => {
+    const active = DB.users.filter(u => u.status === 'active');
+    const revenue = DB.payments.reduce((a, p) => a + p.amount, 0);
+    const astros = new Set(DB.charts.map(c => c.astro)).size;
+    const byMonth = {};
+    DB.payments.forEach(p => { const k = p.date.slice(0, 7); byMonth[k] = (byMonth[k] || 0) + p.amount; });
+    const vals = Object.keys(byMonth).sort().map(k => byMonth[k]);
+    const last = vals[vals.length - 1] || 0, prev = vals[vals.length - 2] || 0, up = last >= prev;
+    const max = Math.max(1, ...vals), W = 200, H = 80;
+    const pts = vals.map((v, i) => `${vals.length > 1 ? i * W / (vals.length - 1) : W / 2},${H - v / max * H}`).join(' ');
+    const reqRows = DB.requests.map((r, i) => `<tr><td>${esc(r.name)}</td><td>${esc(r.email)}</td><td>${esc(r.mobile)}</td><td><button class="ghost small" onclick="prefill(${i})">Create ID</button></td></tr>`).join('');
+    return `<section class="hero">${wheel(90)}<h2 class="t">${T('dash')}</h2><p class="sub">${esc(S.who)} · ${S.role === 'main' ? 'Main admin' : 'Admin'}</p></section>
+      <div class="actions" style="justify-content:center">
+        <button class="primary" onclick="go('addMember')">Add member</button>
+        <button class="ghost" onclick="go('addAdmin')">Add new admin (${DB.admins.length}/4)</button>
+        <button class="ghost" onclick="go('admins')">Admins</button>
+      </div>
+      <div class="card"><h3>Account requests (${DB.requests.length})</h3>${DB.requests.length ? `<table><tr><th>Name</th><th>Email</th><th>Mobile</th><th></th></tr>${reqRows}</table>` : '<p class="hint">No pending requests.</p>'}</div>
+      <div class="stats">
+        ${sq('Total users', DB.users.length, 'users', 'users')}
+        ${sq('Subscribers', active.filter(u => u.plan > 0).length, 'users', 'subs')}
+        ${sq('Astrologers who viewed charts', astros, 'charts', 'astro')}
+        ${sq('Total charts viewed', DB.charts.length, 'charts', 'charts')}
+        ${sq('Subscription amount', money(active.reduce((a, u) => a + u.plan, 0)), null, 'amount')}
+        ${sq('Total payments', DB.payments.length, null, 'pay')}
+        ${sq('Total revenue', money(revenue), null, 'rev')}
+        <div class="sq"><span class="sqtop">${SI.profit}<span class="k">Profit trend (monthly)</span></span>
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:46px"><polyline points="${pts}" fill="none" stroke="${up ? '#9be3a0' : '#ff9d8a'}" stroke-width="3"/></svg>
+          <span class="v" style="font-size:1.05rem;color:${up ? '#9be3a0' : '#ff9d8a'}">${up ? '▲ Up' : '▼ Down'} vs last month</span>
+        </div>
+      </div>`;
+  },
+
+  users: () => `<h2 class="t">Total users (${DB.users.length})</h2>
+    <div class="actions"><input placeholder="Search by name or user ID" style="max-width:360px" oninput="S.search=this.value;$('tbl').innerHTML=usersTable()"></div>
+    <div id="tbl">${usersTable()}</div>`,
+
+  user: () => {
+    const u = DB.users.find(x => x.id === S.sel);
+    if (!u) return '<p class="sub">User not found.</p>';
+    const main = S.role === 'main';
+    const charts = DB.charts.filter(c => c.user === u.id), pays = DB.payments.filter(p => p.user === u.id);
+    return `<h2 class="t">${u.id} · ${esc(u.name)}</h2>
+      <div class="card">
+        <p class="hint">Email: ${esc(u.email)}</p>
+        <p class="hint">Status: <b class="${u.status === 'active' ? 'good' : 'bad'}">${u.status}</b> · Subscription: ${money(u.plan)} · Paid: ${money(paidOf(u.id))} · Charts: ${charts.length}</p>
+        ${main ? `<label>Password (main admin only)</label><div class="pw-wrap"><input id="vpw" type="password" readonly value="${esc(u.password)}"><button type="button" class="eye" onclick="togglePw('vpw',this)">Show</button></div>
+          <div class="actions"><button class="ghost" onclick="toggleUser('${u.id}')">${u.status === 'active' ? 'Block' : 'Unblock'}</button><button class="ghost" onclick="deleteUser('${u.id}')">Delete</button></div>`
+          : '<p class="hint">Only the main admin can view passwords. Only the user can change it.</p>'}
+      </div>
+      <div class="card"><h3>Charts viewed</h3>${chartsTable(charts)}</div>
+      <div class="card"><h3>Payments</h3>${paysTable(pays)}</div>`;
+  },
+
+  charts: () => `<h2 class="t">Astrology charts (${DB.charts.length})</h2>
+    <p class="hint" style="text-align:center">Total amount: ${money(DB.charts.reduce((a, c) => a + c.price, 0))}</p>
+    <div class="actions">
+      <input id="cq" placeholder="Search by user ID, name or astrologer" style="max-width:320px" oninput="$('ctbl').innerHTML=chartRows()">
+      <input id="cd" type="date" style="max-width:200px" onchange="$('ctbl').innerHTML=chartRows()">
+    </div>
+    <div id="ctbl">${chartsTable(DB.charts)}</div>`,
+
+  admins: () => {
+    const main = S.role === 'main';
+    const mainRow = `<tr><td>${esc(FIRST_ADMIN.username)}</td><td>${esc(FIRST_ADMIN.name)}</td><td>Main admin</td><td class="good">active</td><td></td></tr>`;
+    const rows = mainRow + DB.admins.map((a, i) => `<tr><td>${esc(a.username)}</td><td>${esc(a.name)}</td><td>Admin</td><td class="${a.status === 'active' ? 'good' : 'bad'}">${a.status}</td><td>${main ? `<button class="ghost small" onclick="toggleAdmin(${i})">${a.status === 'active' ? 'Block' : 'Unblock'}</button> <button class="ghost small" onclick="deleteAdmin(${i})">Delete</button>` : ''}</td></tr>`).join('');
+    return `<h2 class="t">Admins (${DB.admins.length}/4 added)</h2>
+      <div class="card"><table><tr><th>Username</th><th>Name</th><th>Role</th><th>Status</th><th></th></tr>${rows}</table></div>
+      <div class="actions" style="justify-content:center"><button class="primary" onclick="go('addAdmin')">Add new admin</button></div>`;
+  },
+
+  addMember: () => {
+    const r = S.reqIdx != null ? DB.requests[S.reqIdx] : {};
+    return `<h2 class="t">Create user ID</h2>
+    <div class="card">
+      <label for="mName">Name</label><input id="mName" value="${esc(r.name || '')}">
+      <div class="row2">
+        <div><label for="mEmail">Email</label><input id="mEmail" type="email" value="${esc(r.email || '')}"></div>
+        <div><label for="mPlan">Subscription amount (₹)</label><input id="mPlan" type="number" value="0"></div>
+      </div>
+      ${pwField('mPw', 'First password for the user')}
+      <p class="hint">Next ID: <b>${nextId()}</b>. After you create it, you can view this password but cannot change it. Only the user can change it.</p>
+      <button class="primary wide" onclick="addMember()">Create user</button>
+      <div class="msg" id="formMsg"></div>
+    </div>`;
+  },
+
+  addAdmin: () => `<h2 class="t">Add new admin</h2>
+    <div class="card">
+      <label for="aName">Name</label><input id="aName">
+      <label for="aUser">Username (cannot be changed later)</label><input id="aUser">
+      <label for="aEmail">Email</label><input id="aEmail" type="email">
+      ${pwField('aPw', 'Password')}
+      <p class="hint">${DB.admins.length}/4 extra admins added. The main admin is not counted.</p>
+      <button class="primary wide" onclick="addAdmin()">Create admin</button>
+      <div class="msg" id="formMsg"></div>
+    </div>`,
+
+  chart: () => `<h2 class="t">${T('newChart')}</h2>
+    <div class="card">
+      <h3>Birth details</h3>
+      <label for="cName">Name</label><input id="cName" placeholder="Full name">
+      <div class="row2">
+        <div><label for="cGender">Gender</label><select id="cGender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div><label for="cDob">Date of birth</label><input id="cDob" placeholder="dd-mm-yyyy"></div>
+      </div>
+      <div class="row2">
+        <div><label for="cTime">Time of birth</label><input id="cTime" type="time"></div>
+        <div><label for="cPlace">Place of birth</label><input id="cPlace" placeholder="e.g. Mettur"></div>
+      </div>
+      <div class="row2">
+        <div><label for="cLat">Latitude</label><input id="cLat" placeholder="11.786"></div>
+        <div><label for="cLon">Longitude</label><input id="cLon" placeholder="78.000"></div>
+      </div>
+      <label for="cPhoto">Horoscope photo (optional)</label><input id="cPhoto" type="file" accept="image/*">
+      <p class="hint">Time is taken as Indian Standard Time (IST).</p>
+      <button class="primary wide" onclick="makeChart()">Generate chart</button>
+      <div class="msg" id="chartMsg"></div>
+    </div>`,
+
+  saved: () => `<h2 class="t">${T('saved')}</h2>
+    <div class="card"><p class="hint">No saved charts yet. Saved charts will appear here once the backend is connected.</p></div>`,
+
+  settings: () => `<h2 class="t">${T('settings')}</h2>
+    <div class="card"><h3>${T('bg')}</h3><div class="swatches">${Object.keys(BG).map(k => `<button class="sw${S.bg === k ? ' on' : ''}" style="background:linear-gradient(135deg,${BG[k][0]},${BG[k][2]})" onclick="setBg('${k}')">${k}</button>`).join('')}</div></div>
+    <div class="card"><h3>${T('language')}</h3><select onchange="setLang(this.value)">${Object.keys(LANG).map(k => `<option value="${k}"${S.lang === k ? ' selected' : ''}>${LANG[k]}</option>`).join('')}</select></div>
+    ${S.role === 'member' ? changePwCard() : ''}`
+};
+
+function notice(t) { flash = t; render(); }
+function go(view, sel) {
+  if (view !== 'addMember') S.reqIdx = null;
+  S.view = view; S.sel = sel || null; S.search = ''; render();
+}
+function render() {
+  const need = NEED[S.view];
+  if (need && !OK[need](S.role)) S.view = 'home';
+  renderHeader();
+  const f = flash; flash = '';
+  $('app').innerHTML = (f ? `<p class="msg good" style="text-align:center">${esc(f)}</p>` : '') + VIEWS[S.view]();
+  kIdx = -1;
+}
+function renderHeader() {
+  $('brand').innerHTML = (S.view !== 'home' ? `<button class="backbtn" onclick="goBack()">← ${T('back')}</button>` : '') + wheel(42) + `<div><h1>தமிழ் ஜோதிடம் PRO</h1><p class="tag">Online Tamil jothidam</p></div>`;
+  $('hbtns').innerHTML = S.role
+    ? `<span class="pill">${esc(S.who)}</span><button class="ghost" onclick="logout()">${T('logout')}</button>`
+    : `<button class="ghost" onclick="showLogin('member')">${T('member')}</button><button class="ghost" onclick="showLogin('admin')">${T('admin')}</button>`;
+}
+function goBack() { go(PARENT[S.view] || 'home'); }
+function tile(k) {
+  if (k === 'back') return go(S.role === 'main' || S.role === 'admin' ? 'dashboard' : 'home');
+  if (k === 'settings') return go('settings');
+  if (!S.role) return showLogin('member', 'Please log in first.');
+  go(k);
+}
+function setLang(k) { S.lang = k; document.documentElement.lang = k; render(); }
+function setBg(k) {
+  S.bg = k;
+  const r = document.documentElement.style;
+  r.setProperty('--c1', BG[k][0]); r.setProperty('--c2', BG[k][1]); r.setProperty('--c3', BG[k][2]);
+  render();
+}
+
+function showLogin(kind, err) {
+  S.loginKind = kind;
+  $('modal').classList.add('open');
+  loginView();
+  if (err) msg('loginMsg', err, 1);
+}
+function closeModal() { $('modal').classList.remove('open'); }
+function loginView() {
+  const admin = S.loginKind === 'admin';
+  $('modalBody').innerHTML = `<h2 class="t" style="font-size:1.4rem;text-align:left">${admin ? T('admin') : T('member')}</h2>
+    <label for="user">${admin ? 'Username' : 'User ID'}</label><input id="user" autocomplete="username">
+    ${pwField('pw')}
+    <button class="primary wide" onclick="login()">Log in</button>
+    ${admin ? '<button class="link" onclick="forgotView()">Forgot password?</button>' : ''}
+    <button class="ghost wide" onclick="closeModal()">Back</button>
+    <div class="msg" id="loginMsg"></div>`;
+}
+function forgotView() {
+  $('modalBody').innerHTML = `<h2 class="t" style="font-size:1.4rem;text-align:left">Forgot password</h2>
+    <label for="email">Admin email</label><input id="email" type="email">
+    <button class="primary wide" onclick="sendReset()">Send reset email</button>
+    <div id="resetBox" class="hidden">${pwField('newPw', 'New password')}${pwField('newPw2', 'Confirm new password')}
+    <button class="primary wide" onclick="saveNewPassword()">Save new password</button></div>
+    <button class="ghost wide" onclick="loginView()">Back to login</button>
+    <div class="msg" id="forgotMsg"></div>`;
+}
+function login() {
+  const u = $('user').value.trim(), p = $('pw').value;
+  if (S.loginKind === 'admin') {
+    const extra = DB.admins.find(a => a.username === u && a.password === p);
+    if (u === FIRST_ADMIN.username && p === mainPw) { S.role = 'main'; S.who = FIRST_ADMIN.name; }
+    else if (extra) {
+      if (extra.status === 'blocked') return msg('loginMsg', 'This admin is blocked.', 1);
+      S.role = 'admin'; S.who = extra.name;
+    } else return msg('loginMsg', 'Wrong username or password', 1);
+    closeModal(); return go('dashboard');
+  }
+  const m = DB.users.find(x => x.id === u && x.password === p);
+  if (!m) return msg('loginMsg', 'Wrong user ID or password', 1);
+  if (m.status === 'blocked') return msg('loginMsg', 'This account is blocked. Contact the admin.', 1);
+  S.role = 'member'; S.who = m.name; S.uid = m.id;
+  closeModal(); go('home');
+}
+function logout() { S.role = null; S.who = ''; S.uid = null; S.otp = null; go('home'); }
+function sendReset() {
+  if ($('email').value.trim().toLowerCase() !== FIRST_ADMIN.email.toLowerCase()) return msg('forgotMsg', 'This is not the admin email.', 1);
+  msg('forgotMsg', 'Demo mode: a reset email would go to ' + FIRST_ADMIN.email + '. Email is not connected yet, so you can set a new password below.');
+  $('resetBox').classList.remove('hidden');
+}
+function saveNewPassword() {
+  const a = $('newPw').value, b = $('newPw2').value;
+  if (a.length < 8) return msg('forgotMsg', 'Password must be at least 8 characters.', 1);
+  if (a !== b) return msg('forgotMsg', 'The two passwords do not match.', 1);
+  mainPw = a; $('resetBox').classList.add('hidden');
+  msg('forgotMsg', 'Password changed. In this preview it resets when the page reloads.');
+}
+
+function sendRequest() {
+  const name = $('rName').value.trim(), email = $('rEmail').value.trim(), mobile = $('rMobile').value.trim();
+  if (!name || !email || !mobile) return msg('reqMsg', 'Please fill name, email and mobile.', 1);
+  DB.requests.push({ name, email, mobile });
+  ['rName', 'rEmail', 'rMobile'].forEach(i => $(i).value = '');
+  msg('reqMsg', 'Request sent. The admin will create your ID and send it to you.');
+}
+function prefill(i) { S.reqIdx = i; go('addMember'); }
+function addMember() {
+  const name = $('mName').value.trim(), email = $('mEmail').value.trim(), pw = $('mPw').value, plan = +$('mPlan').value || 0;
+  if (!name || !email || pw.length < 8) return msg('formMsg', 'Enter name, email and a password of at least 8 characters.', 1);
+  const id = nextId();
+  DB.users.push({ id, name, email, password: pw, status: 'active', plan });
+  if (S.reqIdx != null) DB.requests.splice(S.reqIdx, 1);
+  S.reqIdx = null;
+  flash = id + ' created. Send this ID and password to the user.';
+  go('user', id);
+}
+function addAdmin() {
+  if (DB.admins.length >= 4) return msg('formMsg', 'Maximum 4 admins can be added.', 1);
+  const name = $('aName').value.trim(), username = $('aUser').value.trim(), email = $('aEmail').value.trim(), pw = $('aPw').value;
+  if (!name || !username || !email || pw.length < 8) return msg('formMsg', 'Enter name, username, email and a password of at least 8 characters.', 1);
+  if (username === FIRST_ADMIN.username || DB.admins.some(a => a.username === username)) return msg('formMsg', 'This username is already used.', 1);
+  DB.admins.push({ name, username, email, password: pw, status: 'active' });
+  flash = name + ' added as admin.'; go('admins');
+}
+function toggleUser(id) {
+  const u = DB.users.find(x => x.id === id);
+  u.status = u.status === 'active' ? 'blocked' : 'active';
+  flash = id + ' ' + u.status + '.'; render();
+}
+function deleteUser(id) {
+  if (!confirm('Delete ' + id + '?')) return;
+  DB.users = DB.users.filter(u => u.id !== id);
+  DB.payments = DB.payments.filter(p => p.user !== id);
+  DB.charts = DB.charts.filter(c => c.user !== id);
+  flash = id + ' deleted.'; go('users');
+}
+function toggleAdmin(i) {
+  const a = DB.admins[i];
+  a.status = a.status === 'active' ? 'blocked' : 'active';
+  flash = a.username + ' ' + a.status + '.'; render();
+}
+function deleteAdmin(i) {
+  if (!confirm('Delete this admin?')) return;
+  flash = DB.admins[i].username + ' deleted.';
+  DB.admins.splice(i, 1); go('admins');
+}
+function sendOtp() {
+  const u = DB.users.find(x => x.id === S.uid);
+  S.otp = String(Math.floor(100000 + Math.random() * 900000));
+  $('otpBox').classList.remove('hidden');
+  msg('sMsg', 'Demo mode: email is not connected yet. The OTP that would be sent to ' + u.email + ' is ' + S.otp + '.');
+}
+function changePw() {
+  const u = DB.users.find(x => x.id === S.uid), a = $('np').value, b = $('np2').value;
+  if (!S.otp || $('otp').value.trim() !== S.otp) return msg('sMsg', 'Wrong or missing OTP. Send a new OTP and try again.', 1);
+  if (a.length < 8) return msg('sMsg', 'Password must be at least 8 characters.', 1);
+  if (a !== b) return msg('sMsg', 'The two passwords do not match.', 1);
+  u.password = a; S.otp = null;
+  ['otp', 'np', 'np2'].forEach(i => $(i).value = '');
+  $('otpBox').classList.add('hidden');
+  msg('sMsg', 'Password changed. Use the new password next time you log in.');
+}
+function makeChart() {
+  if (!$('cName').value.trim() || !$('cDob').value.trim() || !$('cPlace').value.trim()) return msg('chartMsg', 'Enter name, date of birth and place of birth.', 1);
+  msg('chartMsg', 'Demo mode: the details look good. Prediction and saving will be added with the backend.');
+}
+
+const boxes = () => [...document.querySelectorAll('#app .menu button, #app button.sq')];
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  if (document.activeElement.closest && document.activeElement.closest('#aiPanel')) return;
+  if ($('modal').classList.contains('open')) { if ($('user')) { e.preventDefault(); login(); } return; }
+  const list = boxes();
+  if (!list.length) return;
+  let i = list.indexOf(document.activeElement);
+  if (i < 0) i = kIdx;
+  if (e.shiftKey) {
+    e.preventDefault();
+    i = (i + 1) % list.length; kIdx = i;
+    list.forEach(b => b.classList.remove('kbd'));
+    list[i].classList.add('kbd'); list[i].focus();
+    return;
+  }
+  if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (i >= 0) { e.preventDefault(); list[i].click(); }
+});
+
+const AI = { msgs: [], busy: false, sample: null, open: false };
+const SPARK = '<svg viewBox="0 0 64 64"><path d="M32 6l5 17 17 5-17 5-5 17-5-17-17-5 17-5z" fill="url(#gG)"/><circle cx="52" cy="12" r="3" fill="#ffe9b0"/><circle cx="12" cy="50" r="2.5" fill="#ffe9b0"/></svg>';
+function toggleAI() {
+  AI.open = !AI.open;
+  $('aiPanel').classList.toggle('hidden', !AI.open);
+  if (AI.open) { paintAI(); $('aiIn').focus(); }
+}
+function paintAI(pending) {
+  const log = $('aiLog');
+  log.innerHTML = '';
+  const add = (cls, text) => { const d = document.createElement('div'); d.className = 'ai-msg ' + cls; d.textContent = text; log.appendChild(d); };
+  if (!AI.msgs.length && !pending) add('bot', 'Hi! Ask me anything about the app or Tamil jothidam. Please check important decisions with a qualified jothidar.');
+  AI.msgs.forEach(m => add(m.role === 'user' ? 'me' : 'bot', m.content));
+  if (pending) add('bot', pending);
+  log.scrollTop = log.scrollHeight;
+}
+async function getSample() {
+  try { return window.claude ? await window.claude.use('sample') : null; } catch (e) { return null; }
+}
+async function askAI() {
+  const inp = $('aiIn'), q = inp.value.trim();
+  if (!q || AI.busy) return;
+  inp.value = '';
+  AI.msgs.push({ role: 'user', content: q });
+  AI.busy = true; paintAI('Thinking...');
+  try {
+    AI.sample = AI.sample || await getSample();
+    if (!AI.sample) throw { code: 'unavailable' };
+    const convo = AI.msgs.slice(-10).map(m => (m.role === 'user' ? 'User: ' : 'Assistant: ') + m.content).join('\n');
+    const prompt = 'You are a friendly assistant inside the Tamil Jothidam app (Tamil astrology). Reply briefly, in the language the user writes in. Do not state astrology predictions as facts. Suggest a qualified jothidar for important decisions.\n\n' + convo + '\nAssistant:';
+    const r = await AI.sample(prompt, { cache: false });
+    AI.msgs.push({ role: 'assistant', content: (r && r.text) || 'No answer. Please try again.' });
+  } catch (e) {
+    const code = e && e.code;
+    const t = code === 'not_granted' ? 'AI permission was not granted on this page.'
+      : code === 'unavailable' ? 'AI is not available here. Open the preview link to use it.'
+      : code === 'rate_limited' ? 'Too many questions. Wait a moment and try again.'
+      : 'The AI could not answer right now. Please try again.';
+    AI.msgs.push({ role: 'assistant', content: t });
+  }
+  AI.busy = false; paintAI();
+}
+
+$('aiFab').innerHTML = SPARK + '<span>AI</span>';
+$('bgw').innerHTML = wheel(980);
+render();
+</script>
+</body>
+</html>
